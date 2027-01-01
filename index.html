@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c2f">
+  <meta name="description" content="A New Year’s letter and a dua for my beautiful sister, Malaika.">
+  <title>For Malaika ♡ Happy New Year 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29C-18 5 10-5 16 8C22-5 50 5 16 29' fill='%23e37b92'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sky.js"></script>
+  <script defer src="fireworks.js"></script>
+  <script defer src="greeting.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main id="stage" aria-labelledby="title">
+    <h1 id="title" class="sr-only">For my beautiful sister, Malaika. New Year 2027.</h1>
+    <canvas aria-hidden="true"></canvas>
+    <div class="sr-only" role="status" id="message"></div>
+    <div id="loading">For Malaika…</div>
+    <div id="interface" hidden>
+      <button id="music" class="round" aria-label="Music" aria-pressed="true" title="Mute music">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 17V5l11-2v12M9 9l11-2"/>
+          <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+          <path class="slash" d="M3 3l18 18"/>
+        </svg>
+      </button>
+      <button id="home" class="round" hidden title="Back to the envelope" aria-label="Back to the envelope">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+      </button>
+      <div id="invitation">
+        <button id="seal" tabindex="-1" aria-label="Open the heart seal"></button>
+        <button id="open" class="pill">
+          <svg aria-hidden="true" viewBox="0 0 26 24">
+            <rect x="2" y="4.4" width="22" height="15.2" rx="2.2"/>
+            <path d="m3 6 10 7.5L23 6m-20 12 7-6.6m13 6.6-7-6.6"/>
+            <path fill="#b85268" stroke="#ffe5cf" stroke-width=".9" d="M13 17c-1.2-1.3-5-3.5-5-6.1C8 8.3 11.3 7.4 13 10c1.7-2.6 5-1.7 5 .9 0 2.6-3.8 4.8-5 6.1Z"/>
+          </svg>
+          Open your letter
+        </button>
+      </div>
+      <div id="controls" hidden role="group" aria-label="Letter playback">
+        <button id="prev" aria-label="Previous page" title="Previous page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button id="play" aria-label="Pause" title="Pause">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path class="playing" stroke-width="3.6" d="M8 5v14M16 5v14"/>
+            <path class="paused" fill="currentColor" d="M6 4v16l13-8Z"/>
+          </svg>
+        </button>
+        <div id="pages" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button id="next" aria-label="Next page" title="Next page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <button id="again" class="pill" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 7.8M4 4v6h6"/></svg>
+        Replay letter
+      </button>
+    </div>
+    <audio id="song" src="assets/starlight.mp3" preload="auto"></audio>
+  </main>
+  <noscript>Happy New Year, Malaika! You mean the world to me. Allah Ta’ala aapko hamesha khush rakhe aur har qadam par kamyabi ata farmaye. Ameen.</noscript>
+</body>
+</html>

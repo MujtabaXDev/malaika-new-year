@@ -1,0 +1,125 @@
+@font-face { font-family: Lettering; src: url("assets/fonts/GreatVibes-Regular.ttf") }
+@font-face { font-family: Garamond; src: url("assets/fonts/CormorantGaramond-SemiBold.ttf") }
+@font-face { font-family: Italic; src: url("assets/fonts/CormorantGaramond-SemiBoldItalic.ttf") }
+@font-face { font-family: Caps; src: url("assets/fonts/Montserrat-Medium.ttf") }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  color: #ffefd6;
+  background: #080c2f;
+  font-family: Garamond, Georgia, serif;
+}
+#stage {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#loading, #seal, .pill, #controls {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+#loading {
+  top: 50%;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: appear .5s .3s ease forwards;
+}
+@keyframes appear { to { opacity: 1 } }
+button {
+  appearance: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .25s, box-shadow .25s, scale .25s;
+}
+button:focus-visible { outline: 2px solid white; outline-offset: 5px }
+button:active { scale: .96 }
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.round, #controls {
+  background: rgba(18, 19, 55, .48);
+  border: 1px solid #fbd4ad73;
+  box-shadow: 0 2px 18px #13072b20, inset 0 0 13px #c6bbff12;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 99px;
+}
+.round {
+  --pad: clamp(16px, 3.8vmin, 42px);
+  width: 46px;
+  height: 46px;
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--pad));
+  color: #ffe6b3;
+  z-index: 2;
+}
+#music { right: max(env(safe-area-inset-right), var(--pad)) }
+#music[aria-pressed=true] .slash, #play:not(.stopped) .paused, .stopped .playing { display: none }
+#music[aria-pressed=false] { color: #ffefd6ad }
+#home { left: max(env(safe-area-inset-left), var(--pad)) }
+#seal { border-radius: 6% }
+.pill {
+  white-space: nowrap;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #fff7e6, #ffe1ca 65%, #ffd4ba);
+  color: #51213a;
+  font-size: clamp(19px, 2.75vh, 27px);
+  line-height: 1;
+  padding: 0 1.52em;
+  height: clamp(49px, 7.26vh, 68px);
+  gap: .57em;
+  border: 1px solid #fff1c1;
+  box-shadow: 0 0 0 3px #3217366b, 0 0 0 4px #fed9a381, 0 0 32px #ffbe8170, 0 8px 22px #150d35a1;
+}
+.pill svg { width: 1.17em; height: 1.17em }
+#again { font-size: clamp(17px, 2.3vh, 23px); height: clamp(43px, 6vh, 56px) }
+#controls { display: flex; align-items: center; padding: 0 6px }
+#controls button { width: 44px; height: 44px; border-radius: 50% }
+#controls svg { width: 18px; height: 18px }
+#pages { display: flex; padding: 0 8px; gap: 6px }
+#pages i { width: 7px; height: 7px; border-radius: 5px; background: #fff4de5c; transition: width .25s }
+#pages .current { width: 20px; background: #ffe4ac }
+@media (hover:hover) {
+  .round:hover, #controls button:hover { background-color: #ffffff21 }
+  .pill:hover, #seal:hover + .pill {
+    box-shadow: 0 0 0 3px #3217366b, 0 0 0 4px #ffddaee3, 0 0 42px #ffbd80b0, 0 8px 22px #150d35a1;
+    background: linear-gradient(125deg,#fff9ed,#ffe9cc);
+  }
+}
+@media (max-width: 560px) {
+  .round { width: 42px; height: 42px }
+  .pill { height: 50px; font-size: 20px }
+}
+@media (max-height: 545px) {
+  .round { width: 40px; height: 40px }
+  .pill, #again { font-size: 16px; height: 37px }
+  #controls button { height: 36px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
