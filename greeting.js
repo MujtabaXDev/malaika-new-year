@@ -3,14 +3,14 @@ const letter = [
   {
     start: 5.1,
     title: 'Malaika,',
-    lines: ['Whenever something good', 'happens, my first thought', 'is always…'],
-    closing: ['“Yeh toh Malaika ko', 'batana hai!”']
+    lines: ['Some of my hardest days', 'felt a little lighter for', 'one simple reason…'],
+    closing: ['You were there.']
   },
   {
     start: 13.4,
-    title: 'Meri pyaari behen,',
-    lines: ['Even the smallest joys', 'feel bigger when I share', 'them with you.'],
-    closing: ['You mean the world to me.']
+    title: 'Thank you, Behna',
+    lines: ['You’ve always stood by me,', 'even when I didn’t know', 'how to ask for help.'],
+    closing: ['I’m so grateful to Allah', 'for giving me a sister like you.']
   },
   {
     start: 21.3,
@@ -20,6 +20,7 @@ const letter = [
   }
 ];
 const timing = { open: 3.35, finale: 32.4, end: 42 };
+const signOff = 'I love you, Behna!';
 
 function layout(w, h) {
   const tall = w < h * 1.05;
@@ -285,7 +286,8 @@ function createGreeting(c, images, sky, fireworks) {
       page.closing.forEach((line, i) => {
         const font = index === 2 ? script : 'Italic';
         const y = (.289 + .02 * (1 - arrived)) * width + (i - (page.closing.length - 1) / 2) * gap;
-        at(0, y, () => text(line, font, width * (index === 2 ? .106 : .068), width * .81, 0, rose), arrived);
+        const closingSize = [.081, .062, .106][index];
+        at(0, y, () => text(line, font, width * closingSize, width * .81, 0, rose), arrived);
       });
       heart(0, width * .432, width * .031, rose, still ? 1 : ease(3.2, 4.45, t - start));
     }, opacity);
@@ -355,8 +357,8 @@ function createGreeting(c, images, sky, fireworks) {
       c.shadowColor = '#170e34';
       c.shadowBlur = size * .012;
       c.shadowOffsetY = size * .003;
-      text('I love you, Malaika!', 'Italic', size * .061, w * .81, 0, '#2e1950');
-      text('I love you, Malaika!', 'Italic', size * .061, w * .81, 0, '#fff5e2');
+      text(signOff, 'Italic', size * .061, w * .81, 0, '#2e1950');
+      text(signOff, 'Italic', size * .061, w * .81, 0, '#fff5e2');
     }, ease(1.25, 2.52, t));
   }
 
@@ -373,7 +375,7 @@ function createGreeting(c, images, sky, fireworks) {
     dedication();
     if (t < .32) letterScene();
     if (t > -.21) finale(t);
-    if (!still && time < timing.open) sky.butterfly(c, frame, clock, false, false);
+    if (!still && time < timing.open) sky.butterfly(c, frame, clock);
   };
 }
 

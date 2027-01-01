@@ -125,16 +125,14 @@ function makeSky() {
 
   // The butterfly follows the edge of the letter. Rotate each wing about
   // its root, leaving the body and the tips of the antennae steady.
-  function butterfly(c, frame, t, opening, onPaper) {
-    const { w, h, envW, envY, paperW, paperY } = frame;
+  function butterfly(c, frame, t) {
+    const { w, h, envW, envY } = frame;
     const s = Math.min(w * .043, h * .032);
     const pos = a => {
       const angle = a * .56;
-      const edge = onPaper ? paperW * .51 : envW * .52;
-      const center = onPaper ? paperY : envY;
       return {
-        x: w / 2 + Math.min(w * .46, edge + s * (1 + Math.sin(angle * 2))) * Math.cos(angle),
-        y: center + (onPaper ? paperW * .64 : .328 * envW) * Math.sin(angle) + Math.sin(a * 2.3) * s * .42
+        x: w / 2 + Math.min(w * .46, envW * .52 + s * (1 + Math.sin(angle * 2))) * Math.cos(angle),
+        y: envY + .328 * envW * Math.sin(angle) + Math.sin(a * 2.3) * s * .42
       };
     };
     const { x, y } = pos(t);

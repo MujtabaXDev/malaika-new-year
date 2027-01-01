@@ -33,7 +33,7 @@
       current = index;
       const page = letter[index];
       byId('message').textContent = page ? [page.title, ...page.lines, ...page.closing].join(' ')
-        : index === 3 ? 'Happy New Year 2027! I love you, Malaika!' : '';
+        : index === 3 ? 'Happy New Year 2027! ' + signOff : '';
       [...byId('pages').children].forEach((dot, i) => dot.classList.toggle('current', i === index));
     }
     controls.hidden = !active || index < 0 || index === 3;
